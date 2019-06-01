@@ -5,7 +5,7 @@
 ## Fluxo:
 1. Inicia o _Scheduler_ `./scheduler <topology> [&]`.
 
-2. Inicia 2 filas de mensagens para comunicação entre: _Execute_|_Scheduler_|_Shutdown_ e _Scheduler_|_Nodes_.<\br>Para mais detalhes, acesse a página  na seção Filas de mensagens.
+2. Inicia 2 filas de mensagens para comunicação entre: _Execute_|_Scheduler_|_Shutdown_ e _Scheduler_|_Nodes_.<\br>Para mais detalhes, acesse a página [Especificações](https://github.com/AndreLaranjeira/ProgramScheduler/wiki/Especifica%C3%A7%C3%B5es) na seção Filas de mensagens.
 
 3. Inicia a topologia selecionada, dando fork de todos os nós, enviando via parâmetro o _ID_ do nó e o _ID_ dos vizinhos.
 
