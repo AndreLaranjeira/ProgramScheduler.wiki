@@ -1,6 +1,6 @@
 ## Fluxograma:
 
-!![so_fluxo_grama](https://user-images.githubusercontent.com/24704584/58767037-53bea800-855c-11e9-8394-446a4eb325a1.png)
+![so_fluxo_grama](https://user-images.githubusercontent.com/24704584/58767037-53bea800-855c-11e9-8394-446a4eb325a1.png)
 
 ## Fluxo:
 1. O usuário inicia o _Scheduler_: `./scheduler <topology> [&]`. Para mais detalhes de compilação e execução, veja a página [Uso](https://github.com/AndreLaranjeira/ProgramScheduler/wiki/Uso).
