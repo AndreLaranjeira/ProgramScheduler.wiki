@@ -1,6 +1,6 @@
 ## Códigos de retorno
-**00. COUNT_ARGS**:             Quantidade de argumentos inválida  
-**01. SUCCESS**:                Função executada com sucesso  
+**00. SUCCESS**:                Função executada com sucesso  
+**01. COUNT_ARGS**:             Quantidade de argumentos inválida  
 **02. INVALID_ARG**:            Argumento inválido  
 **03. ALLOC_ERROR**:            Erro ao alocar memória  
 **04. IPC_MSG_QUEUE_CREAT**:    Erro ao criar fila de mensagem  
