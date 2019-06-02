@@ -29,6 +29,23 @@ Este programa é responsável por, criar as filas, criar a topologia, definir o 
 ### Arquivamento de Métricas:
 
 ## Computação e Exibição de Métricas:
+1. Percorre em loop todos os jobs da tabela, realizando para cada um, as operações abaixo.
+2. Exibe o número do job, execução ou não do job, e delay.
+3. Calcula e salva entre todas as metricas retornadas dos nós:
+     * O melhor tempo de execução (horário de termino - horário de início)
+     * O menor horário de execução
+     * O maior horário de execução
+     * E se alguem retornou erro (retorno diferente de 0).
+4. Calcula e apresenta, caso o job tenha executado com sucesso (retorno igual a 0):
+     * O tempo de turnaround (menor horário de termino de execução - Tempo de entrada na tabela)
+     * O tempo do scheduler (menor horário de termino de execução - horário da ordem de execução)
+     * O horário do menor tempo de início
+     * O horário de maior tempo de termino
+     * O menor tempo de execução no nó (horário de termino de execução no nó - horário de início de execução no nó)
+     * O retorno da execução, neste caso igual a 0
+5. Apresenta os demais jobs que não tenham executado, ou não tenham executado com sucesso (retorno diferente de 0), entretanto sem as métricas somente com o valor do erro retornado pelo programa em execução.
+6. Apresenta o comando daquele job, bem como seus parâmetros
+
 ## Finalização:
 1. Envia _SIGNAL TERMINATE_ para todos os nós criados, podendo assim os nós finalizarem quaisquer pendências, e aguarda a finalização de cada nó.
 2. Finaliza as duas filas de mensagens, e caso ocorra algum erro na chamada ao sistema para finalização, é retornado erro e exibido a mensagem ao usuário.
