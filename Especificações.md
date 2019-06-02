@@ -1,4 +1,20 @@
 ## Códigos de retorno
+**00. COUNT_ARGS**:             Quantidade de argumentos inválida  
+**01. SUCCESS**:                Função executada com sucesso  
+**02. INVALID_ARG**:            Argumento inválido  
+**03. ALLOC_ERROR**:            Erro ao alocar memória  
+**04. IPC_MSG_QUEUE_CREAT**:    Erro ao criar fila de mensagem  
+**05. IPC_MSG_QUEUE_SEND**:     Erro ao tentar enviar uma mensagem  
+**06. IPC_MSG_QUEUE_RECEIVE**:  Erro ao tentar receber uma mensagem  
+**07. IPC_MSG_QUEUE_RMID**:     Erro ao tentar destruir uma fila de mensagens  
+**08. SCHEDULER_DOWN**:         Processo Scheduler não está em execução  
+**09. FORK_ERROR**:             Erro ao tentar uma chamada de sistema 'fork'  
+**10. EXEC_FAILED**:            Erro ao tentar uma chamada de sistema 'exec'  
+**12. ABORT_RECEIVED**:         Processo finalizado devido a um sinal de abortar  
+**13. NO_JOB_ON_TABLE_ERROR**:  Tabela de jobs vazia  
+**14. UNKNOWN_SCHEDULER_PID**:  PID do processo scheduler desconhecido  
+**15. UNKNOWN_JOB_NUMBER**:     Numero do job desconhecido  
+**16. UNKNOWN_ERROR**:          Erro desconhecido  
 
 ## Estruturas de dados
 ### Tabela de processos
