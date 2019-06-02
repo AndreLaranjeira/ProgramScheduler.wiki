@@ -18,6 +18,7 @@
 
 ## Estruturas de dados
 ### Tabela de processos
+#### Tabela do Scheduler (scheduler_table):
 
 ## Mecanismos IPC
 O projeto utiliza dois mecanismos IPC (_Inter-Process Communication_) Unix: são eles a fila de mensagens e sinais.
