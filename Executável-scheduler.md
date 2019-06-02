@@ -51,8 +51,8 @@ Este fluxo é executado em loop, sendo que sua condição de parada é dada pelo
      * O maior horário de execução
      * E se alguem retornou erro (retorno diferente de 0).
 4. Calcula e apresenta, caso o job tenha executado com sucesso (retorno igual a 0):
-     * O tempo de turnaround (menor horário de termino de execução - Tempo de entrada na tabela)
-     * O tempo do scheduler (menor horário de termino de execução - horário da ordem de execução)
+     * O tempo de turnaround (maior horário de termino de execução - Tempo de entrada na tabela)
+     * O tempo do scheduler (maior horário de termino de execução - horário da ordem de execução)
      * O horário do menor tempo de início
      * O horário de maior tempo de termino
      * O menor tempo de execução no nó (horário de termino de execução no nó - horário de início de execução no nó)
