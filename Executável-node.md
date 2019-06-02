@@ -4,7 +4,7 @@ O executável node tem duas funções essenciais: gerenciar a comunicação com 
 
 ## Fluxo de execução
 
-1. Inicialização
+### 1. Inicialização
 * Checagem dos quantidade e do valor dos argumentos (apenas inteiros).
 
 * Alocação do espaço para os ID dos vizinhos.
@@ -13,12 +13,12 @@ O executável node tem duas funções essenciais: gerenciar a comunicação com 
 
 * Qualquer erro nas etapas acima culmina com a finalização do programa. [Especificações](https://github.com/AndreLaranjeira/ProgramScheduler/wiki/Especificações), seção Códigos de retorno.
 
-2. Loop principal
+### 2. Loop principal
 * Verifica a fila de mensagens por mensagens com o 'recipient' igual ao seu ID, com uma chamada blocante. Para mais detalhes sobre as mensagens, acesse a página [Especificações](https://github.com/AndreLaranjeira/ProgramScheduler/wiki/Especificações) na seção Filas de mensagens.
 
 * Trata a mensagem de acordo com o seu tipo, sendo que para o nó apenas dois tipos são relevantes: o tipo 'program' e o tipo 'metrics'.
 
-* Para uma mensagem do tipo 'program': 
+#### Para uma mensagem do tipo 'program': 
 1. Realiza o broadcast da ordem de execução para os nós vizinhos, com exceção do vizinho que lhe enviou a mensagem.
 2. Atualiza o ID do último job executado.
 3. Captura o horário de inicio do programa
@@ -28,11 +28,11 @@ O executável node tem duas funções essenciais: gerenciar a comunicação com 
 7. Esvazia as mensagens da fila, ignorando qualquer mensagem do tipo 'program' e encaminhando as do tipo 'metrics'.
 8. Envia uma mensagem com as métricas para o menor vizinho.
 
-* Para uma mensagem do tipo 'metrics':
+#### Para uma mensagem do tipo 'metrics':
 1. Troca o campo 'recipient' da mensagem recebida para seu menor ID de vizinho.
 2. Reenvia a mensagem na fila.
 
-3. Encerramento
+### 3. Encerramento
 
 * A execução do nó se encerra com a função 'handle_terminate' que está atribuida ao sinal SIGTERM. A única tarefa que ela precisa fazer antes de encerrar é liberar o espaço usado para guardar os ID's dos nós vizinhos.
 
