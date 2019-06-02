@@ -69,11 +69,41 @@ O projeto utiliza duas filas com tamanho default de 16.384 bytes com as seguinte
 * Fila 2, ou fila nodes, utilizada para comunicação entre os nós gerentes de execução. A comunicação nessa fila respeita a topologia especificada para o escalonador.
 
 #### Tipos de mensagens:
-##### Mensagem de Erro:
-##### Mensagem para Execução:
-##### Mensagem de Métricas:
-##### Mensagem de PID:
-##### Mensagem de Requisição de job:
+As mensagens enviadas pela fila de mesagem são structs como demandam a estrutura do posix, onde a mensagem e uma struct possuindo dois campos, tipo da mensagem (msg_kind, que define os tipos possíveis) e o corpo da mensagem que é uma 'union' podendo assumir o formato específico de cada tipo. Abaixo segue a estrutura de cada tipo de corpo de mensagem possível.
+
+##### Mensagem para Execução (KIND_PROGRAM):
+Estrutura de mensagem enviada pelo _Execute_ para o _Scheduler_ e do _Scheduler_ para os _Nodes_ através da topologia, informando do job que deverá ser executado. Possui os seguintes campos.
+ * int32_t job:   
+      Número do job do programa que deve ser executado
+ * unsigned long delay:   
+      Delay mínimo para inicio da execução
+ * int argc:   
+      Quantidade de argumentos recebidos
+ * char argv[MAX_ARG_NUM][MAX_ARG_LEN]: 
+      Argumentos do programa
+
+##### Mensagem de Métricas (KIND_METRICS):
+Estrutura de mensagem enviada pelos _Nodes_ através da topologia até o _Scheduler_, informando das métricas de tempo obtidas. Possui os seguintes campos.
+ *  int32_t job:   
+      Número do job executado pelo nó
+ *  int return_code:   
+      Retorno do programa executado
+ *  time_measure start_time:   
+      Horário que iniciou-se a execução
+ *  time_measure end_time:   
+      Horário de termino da execução
+
+##### Mensagem de PID (KIND_PID):
+Estrutura de mensagem enviada geralmente pelo _Scheduler_ para o _Shutdown_, informando o PID do próprio Scheduler. Possui os seguintes campos.
+ * long sender_id:   
+      ID de quem esta enviando a mensagem
+ * pid_t pid:   
+      E seu respectivo PID
+
+##### Mensagem de Requisição de job (KIND_JOB):
+Estrutura de mensagem enviada pelo _Scheduler_ e pelo _Execute_ para o próprio _Execute_, informando número do próximo job. Possui os seguintes campos.
+  * int32_t job_num:  
+      Número do próximo job.
 
 ### Sinais
 #### Node
