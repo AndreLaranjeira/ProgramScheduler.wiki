@@ -28,6 +28,11 @@ O projeto utiliza duas filas com tamanho default de 16.384 bytes com as seguinte
 * Fila 2, ou fila nodes, utilizada para comunicação entre os nós gerentes de execução. A comunicação nessa fila respeita a topologia especificada para o escalonador.
 
 #### Tipos de mensagens:
+##### Mensagem de Erro:
+##### Mensagem para Execução:
+##### Mensagem de Métricas:
+##### Mensagem de PID:
+##### Mensagem de Requisição de job:
 
 ### Sinais
 #### Node
