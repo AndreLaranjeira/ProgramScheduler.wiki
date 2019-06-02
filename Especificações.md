@@ -19,6 +19,46 @@
 ## Estruturas de dados
 ### Tabela de processos
 #### Tabela do Scheduler (scheduler_table):
+ * table_item *first:  
+        Primeiro Job da lista de execução
+ * table_item *last:  
+        Ultimo Job da lista de execução
+ * table_item *next:  
+        Próximo job a ser executado
+ * int count:  
+        Quantidade de jobs da tabela
+ * int last_job:  
+        Número do ultimo job atribuido
+
+#### Item da tabela (table_item):
+ * int32_t job:  
+        Número do job
+ * int32_t node_job:  
+        Representa a ordem de execução, ex: node_job = 10, siginifica que foi o 11º job a ser executado.
+ * int32_t metrics_idx:   
+        Número de metricas recebidas
+ * msg_data_metrics metrics[N_MAX_NODES]:   
+        Métricas de cada nó
+ * boolean done:   
+        Controle se o job ja foi ou não executado
+ * struct item *next:   
+        Proximo Job na lista
+ * time_t arrival_time, start_time, actual_start_time:   
+        Horários que o job, chegou, foi projetado para iniciar, iniciou de fato, respectivamente
+ * int argc:   
+        Quantidades de argumentos no job
+ * char argv[MAX_ARG_NUM][MAX_ARG_LEN]:   
+        Argumentos do job
+
+#### Métricas dos nós (msg_data_metrics):
+ *  int32_t job:   
+        Número do job ao qual esta metrica representa
+ *  int return_code:   
+        Código de retorno da execução do job
+ *  time_measure start_time:   
+        Horário que iniciou a execução do job no nó. (time_measure é um álias para a struct tm da biblioteca time.h)
+ *  time_measure end_time:   
+        Horário que finalizou a execução do job no nó
 
 ## Mecanismos IPC
 O projeto utiliza dois mecanismos IPC (_Inter-Process Communication_) Unix: são eles a fila de mensagens e sinais.
