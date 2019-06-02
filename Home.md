@@ -5,3 +5,5 @@ José Luiz Gomes Nogueira - 16/0032458
 Victor André Gris Costa - 16/0019311  
 
 ## Objetivo
+Este projeto foi realizado para o trabalho final da matéria de Sistema Operaciais 1/2019 - UnB.  
+O mesmo consiste em implementar um gerente de execução de múltiplos processos de maneira postergada. Semelhante a um agendador de tarefas.
