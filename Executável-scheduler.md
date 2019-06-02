@@ -24,9 +24,23 @@ Este programa é responsável por, criar as filas, criar a topologia, definir o 
 5. Se durante este processo nenhum nó enviou _SIGNAL ABORT_ ao _Scheduler_, a topologia estará criada, caso este sinal tenha sido recebido a flag de pânico indicará e será chamado a função para finalização de todos os nós criados e das filas, finalizando por fim o proprio _Scheduler_ e informando ao usuário o erro ocorrido.
 
 ## Fluxo Principal:
+Este fluxo é executado em loop, sendo que sua condição de parada é dada pelo signal do _Shutdown_ que ativa a flag de finalização, e somando a esta condição não deve haver nenhum job executando no momento, logo se houver é aguardado o termino deste job gentilmente para finalização do fluxo principal.
+
+### Tratamento de mensagens e Arquivamento de Métricas (Recebimento de Jobs e Métricas):
+1. Verifica na fila de mensagens 'top_level' se há algo para o _Scheduler_, se sim esta mensagem é tratada.
+2. Se esta mensagem for do tipo KIND_PROGRAM (programa a ser executado):
+   1. É criado um item 'job' adicionado a este o horário de recebimento e o horário mínimo para que possa ser iniciado sua execução.
+   2. Com este item criado, é inserido na tabela de execução na posição correta de execução o item.
+3. Se esta mensagem for do tipo KIND_METRICS (Métrica de algum nó que finalizou um job):
+   1. É salvo no array de metricas do job indicado na mensagem, as métricas recebidas.
+   2. É também incrementado um contador para controle da quantidade de metricas já recebidas este job possui, e decrementado a variável de controle que indica quantos nós estão ainda executando.
+4. Se esta mensagem foir de qualquer outro tipo, ela é ignorada.
+5. Verifica na fila de mensagems 'nodes' se há algo para o _Scheduler_, se sim trata a mensagem assim como mencionado acima.
+
 ### Escalonamento de Jobs:
-### Adição de Jobs a Lista de Escalonamento:
-### Arquivamento de Métricas:
+1. Se ainda não foi recebido o sinal do _shutdown_, se ainda ainda há algum job pronto para ser executado (horário mínimo para inicio atingido) e não há nenhum job em execução.
+2. É enviado a mensagem de execução do próximo job pronto (no caso, o job indicado pelo ponteiro next na tabela, uma vez que ela esta sempre ordenada cronologicamente) para o _Node 0_ que deverá por sua vez espalhar pela topologia a mensagem de execução.
+3. Por fim é definido qual é o proximo job que deverá ser executado.
 
 ## Computação e Exibição de Métricas:
 1. Percorre em loop todos os jobs da tabela, realizando para cada um, as operações abaixo.
