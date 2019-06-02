@@ -105,6 +105,9 @@ Estrutura de mensagem enviada pelo _Scheduler_ e pelo _Execute_ para o próprio 
   * int32_t job_num:  
       Número do próximo job.
 
+##### Mensagem de Métricas (KIND_ERROR):
+Esta estrutura não possui um corpo de mensagem, somente o tipo, entretanto seu recebimento indica que ocorreu algum erro (Não muito utilizado de fato).
+
 ### Sinais
 Neste projeto utilizamos comunicação via sinais (enviando e tratando sinais) através de 3 tipos de processos diferentes, que serão detalhados abaixo.
 
