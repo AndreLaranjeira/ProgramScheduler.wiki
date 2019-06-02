@@ -1,6 +1,6 @@
 ## Compilação
 1. Entre na pasta raiz do projeto
-2. Execute o comando `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=<Debug || Release>
+2. Execute o comando `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=<Debug || Release>`
 3. Execute `make [nome do executável]` para compilar um executável específico ou apenas `make` para compilar todos. 
 ## Utilização
 1. Inicie o escalonador com `./scheduler <nome da topologia> [&]`.
