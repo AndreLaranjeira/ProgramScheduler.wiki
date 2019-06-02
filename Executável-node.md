@@ -22,7 +22,7 @@ O executável node tem duas funções essenciais: gerenciar a comunicação com 
 1. Realiza o broadcast da ordem de execução para os nós vizinhos, com exceção do vizinho que lhe enviou a mensagem.
 2. Atualiza o ID do último job executado.
 3. Captura o horário de inicio do programa
-4. Realiza as diretivas Unix `fork()` e `execvp()' para criar o processo do programa solicitado.
+4. Realiza as diretivas Unix `fork()` e `execvp()` para criar o processo do programa solicitado.
 5. Aguarda o processo filho encerrar com a diretiva `wait(&state)`.
 6. Captura o horário de término do programa
 7. Esvazia as mensagens da fila, ignorando qualquer mensagem do tipo 'program' e encaminhando as do tipo 'metrics'.
