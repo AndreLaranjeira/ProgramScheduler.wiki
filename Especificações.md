@@ -106,5 +106,21 @@ Estrutura de mensagem enviada pelo _Scheduler_ e pelo _Execute_ para o próprio 
       Número do próximo job.
 
 ### Sinais
+Neste projeto utilizamos comunicação via sinais (enviando e tratando sinais) através de 3 tipos de processos diferentes, que serão detalhados abaixo.
+
 #### Node
+Envia _SIGNAL INTERRUPT_ ao _Scheduler_ caso algum erro não contornável ocorra, como por exemplo, erro ao alocar mémoria.
+
+Trata _SIGNAL TERMINATE_ finalizando variaveis alocadas.
+
+
 #### Scheduler
+Envia _SIGNAL TERMINATE_ para todos os nós da topologia criados.
+
+Trata _SIGNAL ABORT_ durante a criação dos nós, e caso este sinal seja recebido é destruido toda a topologia usando signal, e finalizado as filas de mensagens.
+
+Trata _SIGNAL INTERRUPT_ durante todo o tempo, para eventual necessidade de algum processo finalizar o _Scheduler_ por algum eventual erro, comando do usuário (shutdown), ou via bash (Ctrl + C), destruindo assim toda a topologia e encerrando as filas de mensagens.
+
+
+#### Shutdown
+Envia _SIGNAL INTERRUPT_ para o _Scheduler_ com objetivo de finalizar tudo o mais rápido possível.
