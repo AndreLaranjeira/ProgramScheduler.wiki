@@ -118,12 +118,12 @@ Trata _SIGNAL TERMINATE_ finalizando variaveis alocadas.
 
 
 #### Scheduler
-Envia _SIGNAL TERMINATE_ para todos os nós da topologia criados.
+Envia _SIGNAL TERMINATE_ para todos os nós da topologia criados ao receber um _SIGNAL ABORT_ ou _SIGNAL TERMINATE_.
 
-Trata _SIGNAL ABORT_ durante a criação dos nós, e caso este sinal seja recebido é destruido toda a topologia usando signal, e finalizado as filas de mensagens.
+Trata _SIGNAL ABORT_ apenas durante a criação dos nós. Caso este sinal seja recebido, isto indica que a topologia de nós não pode ser criada com sucesso, possivelmente por um processo filho não conseguir realizar uma chamada exec para o executável do nó. O tratamento desse sinal é a destruição de toda a topologia usando (por meio do envio de _SIGNAL TERMINATE_ para todos os nós) e o encerramento das filas de mensagens. Diferente do tratamento dado ao _SIGNAL INTERRUPT_, não há impressão de métricas coletadas pois a topologia dos nós não foi inicializada com sucesso.
 
-Trata _SIGNAL INTERRUPT_ durante todo o tempo, para eventual necessidade de algum processo finalizar o _Scheduler_ por algum eventual erro, comando do usuário (shutdown), ou via bash (Ctrl + C), destruindo assim toda a topologia e encerrando as filas de mensagens.
+Trata _SIGNAL INTERRUPT_ durante todo o tempo, para eventual necessidade de algum processo encerrar o _Scheduler_ por algum eventual erro, comando do usuário (shutdown), ou via bash (Ctrl + C). O tratamento desse sinal é a impressão das métricas coletadas pelo _Scheduler_ ao longo de seu funcionamento, a destruição de toda a topologia (por meio do envio de _SIGNAL TERMINATE_ para todos os nós) e o encerramento das filas de mensagens.
 
 
 #### Shutdown
-Envia _SIGNAL INTERRUPT_ para o _Scheduler_ com objetivo de finalizar tudo o mais rápido possível.
+Envia _SIGNAL INTERRUPT_ para o _Scheduler_ com objetivo encerrar o funcionamento do _Scheduler_.
