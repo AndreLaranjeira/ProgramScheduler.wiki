@@ -1,12 +1,12 @@
 ## Visão Geral
-Tendo por objetivo enviar ao _Scheduler_ o programa o usuário pediu execução postergada, o _Execute_ realiza diversas verificações de seguraça, tratando as entradas do usuário, atribui um número único e crescente do job e envia a mensagem de execução para o _Scheduler_.
+Tendo por objetivo enviar ao _Scheduler_ o programa que o usuário pediu execução postergada, o _Execute_ realiza diversas verificações de seguraça, tratando as entradas do usuário, atribui um número único e crescente do job e envia a mensagem de execução para o _Scheduler_.
 
 ## Fluxo de Execução
-1. Verifica a quantidade de argumentos passada pelo usuário em sua chamada, se não válido retorna e exibe o erro e finaliza.
-2. Verifica se o executável solicitado para execução existe e se há permissões para sua execução, se não válido retorna e exibe o erro e finaliza.
-3. Verifica se o valor de delay é válido, se não válido retorna e exibe o erro e finaliza.
-4. Tenta adiquirir a fila de mensagens top-level, se não conseguir retorna e exibe o erro e finaliza.
-5. Verifica se já há uma mensagem com o número que o job deve possuir na fila de mensagens (esta mensagem pode ter sido deixada pelo _Scheduler_ ao iniciar ou por outro _Execute_ ao finalizar), a espera pela mensagem é blocante, logo a execução de vários _Executes_ simultâneamente não causa problemas. Caso a mensagem recebida tenha tipo incorreto, retorna e exibe o erro e finaliza.
-6. Recria uma mensagem com a mesma estrutura do passo acima, enviando para o próximo _Execute_ o número do job que deverá ser utilizado.
-7. Após tratamento dos passos acima, e criado a mensagem para execução deste job, sendo esta mensagem imediatamente envia ao _Scheduler_. Caso a mensagem não possa ser enviada retorna e exibe o erro e finaliza.
-8. Por fim, é notificado o usuário o sucesso do pedido de execução, exibindo o número do job, argumentos e delay.
+1. Verifica a quantidade de argumentos passada pelo usuário em sua chamada. Se a quantidade for inválida, o programa retorna COUNT_ARGS, exibe uma mensagem de erro e finaliza sua execução.
+2. Verifica se o executável solicitado para execução existe e se há permissões para sua execução. Se essas condições não forem preenchidas, o programa retorna INVALID_ARG, exibe uma mensagem de erro e finaliza sua execução.
+3. Verifica se o valor de delay é válido. Se o valor de delay for inválido, o programa retorna INVALID_ARG, exibe uma mensagem de erro e finaliza sua execução.
+4. Tenta adiquirir a fila de mensagens top-level. Caso essa fila não exista, isso significa que o _Scheduler_ não está em execução. O programa então retorna SCHEDULER_DOWN, exibe uma mensagem de erro e finaliza sua execução.
+5. Verifica se já há uma mensagem com o número que o job deve possuir na fila de mensagens (esta mensagem pode ter sido deixada pelo _Scheduler_ em sua inicialização ou pela última chamada ao programa _Execute_ em seu término). A espera pela mensagem é blocante, logo a execução de vários _Executes_ simultâneamente não causa problemas. Caso a mensagem recebida tenha tipo incorreto, o programa retorna UNKNOWN_JOB_NUMBER, exibe uma mensagem de erro e finaliza sua execução.
+6. Recria uma mensagem com a mesma estrutura do passo acima, mas com o próximo número de job a ser utilizado. Essa mensagem é enviada na fila top-level, para que a próxima execução do programa _Execute_ saiba o número de job que deverá ser utilizado.
+7. Após tratamento dos passos acima, é criada a mensagem para execução deste job, sendo esta mensagem imediatamente enviada ao _Scheduler_. Caso a mensagem não possa ser enviada, o programa retorna IPC_MSG_QUEUE_SEND, exibe uma mensagem de erro e finaliza sua execução.
+8. Por fim, o usuário é notificado do sucesso do pedido de execução, com a exibição do número de job atribuído ao seu pedido, o nome do executável a ser executado, a quantidade de argumentos fornecida com o executável (incluindo o nome do executável) e o delay mínimo para a execução do executável.
