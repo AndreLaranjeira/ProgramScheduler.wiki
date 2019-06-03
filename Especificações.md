@@ -101,7 +101,7 @@ Estrutura de mensagem enviada geralmente pelo _Scheduler_ para o _Shutdown_, inf
       E seu respectivo PID
 
 ##### Mensagem de Requisição de job (KIND_JOB):
-Estrutura de mensagem enviada pelo _Scheduler_ e pelo _Execute_ para o próprio _Execute_, informando número do próximo job. Possui os seguintes campos.
+Estrutura de mensagem enviada pelo _Scheduler_ para o _Execute_ e pelo _Execute_ para o próprio _Execute_, informando número do próximo job. Possui os seguintes campos.
   * int32_t job_num:  
       Número do próximo job.
 
